@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import com.atari09.myfirstcreatemodaddon.block.ModBlocks;
 import com.atari09.myfirstcreatemodaddon.block.entity.ModBlockEntityTypes;
+import com.atari09.myfirstcreatemodaddon.capabilities.ModCapabilities;
 import com.atari09.myfirstcreatemodaddon.display.ModDisplaySources;
 import com.atari09.myfirstcreatemodaddon.item.ModItems;
 import com.atari09.myfirstcreatemodaddon.ponder.ExamplePonderPlugin;
@@ -66,6 +67,7 @@ public class MyFirstCreateAddonMod {
         modBus.addListener(this::onCommonSetup);
         modBus.addListener(this::onClientSetup);
         modBus.addListener(this::onGatherData);
+        modBus.addListener(ModCapabilities::register);
     }
 
     public static ResourceLocation asResource(String path) {

@@ -34,14 +34,48 @@ public class OreDuplicatorBlockEntity extends KineticBlockEntity implements IHav
     public SmartInventory outputInv;
     private boolean contentsChanged;
     protected IItemHandlerModifiable itemCapability;
+    private int progress;
+    private final int maxprogress = 256;
 
     public OreDuplicatorBlockEntity(BlockEntityType<?> typeIn, BlockPos pos, BlockState state) {
         super(typeIn, pos, state);
-        inputInv = new SmartInventory(1, this).forbidExtraction();
+        inputInv = new SmartInventory(1, this).withMaxStackSize(1).forbidExtraction();
         inputInv.whenContentsChanged($ -> contentsChanged = true);
         outputInv = new SmartInventory(1,this).forbidInsertion().withMaxStackSize(64);
         itemCapability = new CombinedInvWrapper(inputInv, outputInv);
         contentsChanged = true;
+        progress = 0;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        int inc = 1;
+        boolean success = !inputInv.getStackInSlot(0).is(ItemStack.EMPTY.getItem());
+        if(progress>=maxprogress){
+            progress = 0;
+            success = tryOreDuplication();
+
+        }
+        if(success){
+            progress += inc;
+            //System.out.println("progress: "+progress);
+        }
+
+    }
+
+    private boolean tryOreDuplication(){
+        if(outputInv.getStackInSlot(0).getMaxStackSize() >= outputInv.getStackInSlot(0).getCount() + 1){
+            if(outputInv.getStackInSlot(0).is(inputInv.getItem(0).getItem())) {
+                outputInv.getStackInSlot(0).grow(1);
+                return true;
+            } else if (outputInv.getStackInSlot(0).is(ItemStack.EMPTY.getItem())){
+                outputInv.setStackInSlot(0,new ItemStack(inputInv.getStackInSlot(0).getItem(),1));
+                return true;
+            }
+
+        }
+        return false;
     }
 
     @Override
@@ -100,6 +134,7 @@ public class OreDuplicatorBlockEntity extends KineticBlockEntity implements IHav
     public IItemHandler getItemHandler(@Nullable Direction side) {
         return itemCapability;
     }
+
 
 
 
