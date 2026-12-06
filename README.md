@@ -21,20 +21,20 @@ additions. All of their recipes and assets are produced by data generation
 - **SU-consuming kinetic block + goggle overlay** — `content/kinetics/ExampleKineticBlock` +
   `ExampleKineticBlockEntity`. An encased-shaft-style block that joins the kinetic
   network and draws Stress Units. Its stress impact is registered on the block in
-  `AllBlocks` via `BlockStressValues.IMPACTS` (from the shared `STRESS_IMPACT` constant).
+  `ModBlocks` via `BlockStressValues.IMPACTS` (from the shared `STRESS_IMPACT` constant).
   Its model is an inset casing and `ExampleShaftRenderer` spins a Create shaft that pokes
   out of it, so the rotation is actually visible. It overrides `addToGoggleTooltip` to add
   a live "Drawing stress" readout beneath the default kinetic stats.
 - **Kinetic generator + goggle overlay** — `content/kinetics/ExampleGeneratorBlock` +
   `ExampleGeneratorBlockEntity`. The counterpart source: it *adds* stress capacity
-  (`BlockStressValues.CAPACITIES`, registered in `AllBlocks`) and produces rotation via
+  (`BlockStressValues.CAPACITIES`, registered in `ModBlocks`) and produces rotation via
   `getGeneratedSpeed()`. Crucially it overrides `initialize()` to call
   `updateGeneratedRotation()` — without that a generator never pushes its speed into the
   network and nothing turns. It shares `ExampleShaftRenderer` and adds custom lines to the
   Engineer's Goggles tooltip (`IHaveGoggleInformation#addToGoggleTooltip`).
-- **Display Link source** — `content/display/ExampleDisplaySource` + `AllDisplaySources`.
+- **Display Link source** — `content/display/ExampleDisplaySource` + `ModDisplaySources`.
   A `DisplaySource` that reports a block's kinetic speed onto a Display Board; attached
-  to the generator in `AllBlocks` via `.transform(DisplaySource.displaySource(...))`.
+  to the generator in `ModBlocks` via `.transform(DisplaySource.displaySource(...))`.
 - **Processing recipes** — `datagen/Example*RecipeGen` for crushing, milling, pressing,
   cutting, mixing (heated), compacting, filling & emptying (fluids), and deploying,
   plus **splashing** and **haunting** fan processing.
@@ -43,16 +43,16 @@ additions. All of their recipes and assets are produced by data generation
   transitional "incomplete" item.
 - **Ponder plugin** — `content/ponder/ExamplePonderPlugin` +
   `ExamplePonderScenes`. Wires up Create's in-game animated manual for the addon and
-  is registered client-side in `ExampleMod#onClientSetup`. Ships a worked scene driven
+  is registered client-side in `MyFirstCreateAddonMod#onClientSetup`. Ships a worked scene driven
   by the `assets/examplemod/ponder/example_ponder.nbt` schematic (two Mechanical Arms and
   a sign), demonstrating base-plate reveal, camera panning, and outlined captions. Its
   scene text is generated into `en_us.json` through Registrate's lang provider
-  (`ExampleMod#registerPonderLang`), so it appears after `./gradlew runData`.
+  (`MyFirstCreateAddonMod#registerPonderLang`), so it appears after `./gradlew runData`.
 
 - **Create-style item tooltip** — the `example_item`'s tooltip is authored as lang keys in
   `assets/examplemod/lang/default/tooltips.json` (`.tooltip.summary` +
   `.tooltip.condition1`/`.behaviour1`). The `ItemDescription` modifier set up on the
-  Registrate in `ExampleMod` reads them and adds the "Hold Shift" prompt and highlight
+  Registrate in `MyFirstCreateAddonMod` reads them and adds the "Hold Shift" prompt and highlight
   styling automatically — no custom `Item` class needed. Wrap words in `_underscores_` to
   highlight them.
 - **Lang: keys in code, copy in JSON** — like Create, English strings live in hand-authored
@@ -69,7 +69,7 @@ additions. All of their recipes and assets are produced by data generation
   is loaded as-is. (`_underscores_` and `%s` placeholders must be kept in the translation.)
 
 Item models borrow existing vanilla textures so the template builds with **no `.png`
-files of its own** — swap the textures in `AllItems`/`AllBlocks` for your own art.
+files of its own** — swap the textures in `ModItems`/`ModBlocks` for your own art.
 
 ## Getting Started
 
@@ -126,9 +126,9 @@ mod_license=MIT
 <summary>Prefer to rename by hand?</summary>
 
 1. Edit `mod_id` / `mod_name` / `mod_group_id` in `gradle.properties`
-2. Rename `src/main/java/com/example/examplemod/` to match your `mod_group_id`
-3. Update `ExampleMod.java` — change `ID` to your `mod_id`
-4. Rename `src/main/resources/examplemod.mixins.json` to `{mod_id}.mixins.json` and
+2. Rename `src/main/java/com/atari09/myfirstcreatemodaddon` to match your `mod_group_id`
+3. Update `MyFirstCreateAddonMod.java` — change `ID` to your `mod_id`
+4. Rename `src/main/resources/myfirstcreatemodaddon.mixins.json` to `{mod_id}.mixins.json` and
    update the `package` path inside it
 </details>
 
