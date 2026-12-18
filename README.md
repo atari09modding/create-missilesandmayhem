@@ -43,16 +43,16 @@ additions. All of their recipes and assets are produced by data generation
   transitional "incomplete" item.
 - **Ponder plugin** — `content/ponder/ExamplePonderPlugin` +
   `ExamplePonderScenes`. Wires up Create's in-game animated manual for the addon and
-  is registered client-side in `MyFirstCreateAddonMod#onClientSetup`. Ships a worked scene driven
+  is registered client-side in `MissilesAndMayhem#onClientSetup`. Ships a worked scene driven
   by the `assets/examplemod/ponder/example_ponder.nbt` schematic (two Mechanical Arms and
   a sign), demonstrating base-plate reveal, camera panning, and outlined captions. Its
   scene text is generated into `en_us.json` through Registrate's lang provider
-  (`MyFirstCreateAddonMod#registerPonderLang`), so it appears after `./gradlew runData`.
+  (`MissilesAndMayhem#registerPonderLang`), so it appears after `./gradlew runData`.
 
 - **Create-style item tooltip** — the `example_item`'s tooltip is authored as lang keys in
   `assets/examplemod/lang/default/tooltips.json` (`.tooltip.summary` +
   `.tooltip.condition1`/`.behaviour1`). The `ItemDescription` modifier set up on the
-  Registrate in `MyFirstCreateAddonMod` reads them and adds the "Hold Shift" prompt and highlight
+  Registrate in `MissilesAndMayhem` reads them and adds the "Hold Shift" prompt and highlight
   styling automatically — no custom `Item` class needed. Wrap words in `_underscores_` to
   highlight them.
 - **Lang: keys in code, copy in JSON** — like Create, English strings live in hand-authored
@@ -126,9 +126,9 @@ mod_license=MIT
 <summary>Prefer to rename by hand?</summary>
 
 1. Edit `mod_id` / `mod_name` / `mod_group_id` in `gradle.properties`
-2. Rename `src/main/java/com/atari09/myfirstcreatemodaddon` to match your `mod_group_id`
-3. Update `MyFirstCreateAddonMod.java` — change `ID` to your `mod_id`
-4. Rename `src/main/resources/myfirstcreatemodaddon.mixins.json` to `{mod_id}.mixins.json` and
+2. Rename `src/main/java/com/atari09/missilesandmayhem` to match your `mod_group_id`
+3. Update `MissilesAndMayhem.java` — change `ID` to your `mod_id`
+4. Rename `src/main/resources/missilesandmayhem.mixins.json` to `{mod_id}.mixins.json` and
    update the `package` path inside it
 </details>
 

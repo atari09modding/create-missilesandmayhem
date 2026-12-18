@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.atari09.missilesandmayhem.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "missilesandmayhem.refmap.json",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "PonderSceneAccessor"
+  ]
+}
